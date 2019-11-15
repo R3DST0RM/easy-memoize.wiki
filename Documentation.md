@@ -30,4 +30,17 @@ const memoizedFn = easyMemo(fnToMemoize, [c]); // c is our dependency, if c chan
 
 You might ask yourself, isn't the whole memoization then obsolete? No, easyMemo will cache dependencies and if at some point `c` will take on a value that is already cached, the memoization function will return the cached value instead.
 
-**Hint: Keep in mind, that this approach will respect the cache depth that can be set seperately**
+**Hint: Keep in mind, that this approach will respect the cache depth which can be set separately**
+
+### Clearing cache manually
+
+It's possible to clear all cached values manually. By calling the `clear` function.
+
+```typescript
+import { clear } from "easy-memoize";
+
+/* Do some stuff */
+
+// clear the cache manually - which can result in bad performance until cache is rebuilt
+clear();
+```
